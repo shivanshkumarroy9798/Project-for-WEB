@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shivansh kumar roy | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color:#333;
+}
+
+
+header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    background: linear-gradient(120deg,#ff512f,#dd2476);
+}
+
+header h1{
+    font-size:3.2rem;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.2rem;
+    opacity:0.9;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 30px;
+    background:white;
+    color:#dd2476;
+    font-weight:bold;
+    border-radius:30px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:#ffe6ee;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.7);
+    padding:12px;
+    text-align:center;
+    backdrop-filter: blur(10px);
+}
+
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:600;
+    position:relative;
+}
+
+nav a::after{
+    content:'';
+    width:0;
+    height:3px;
+    background:#ff5e62;
+    position:absolute;
+    bottom:-6px;
+    left:0;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+section{
+    max-width:1100px;
+    margin:60px auto;
+    padding:40px;
+    background:rgba(255,255,255,0.9);
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h2{
+    color:#dd2476;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+
+.skill{
+    margin:15px 0;
+}
+
+.skill span{
+    font-weight:600;
+}
+
+.progress{
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.progress div{
+    height:12px;
+    background:linear-gradient(90deg,#36d1dc,#5b86e5);
+    width:0;
+    transition:2s;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:0.9rem;
+}
+
+
+@media(max-width:768px){
+    header h1{font-size:2.5rem;}
+    section{margin:40px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Shivansh kumar roy</h1>
+        <p>B.Tech CSE (AI/ML) Student</p>
+        
+        <a href="#about" class="btn">Explore Portfolio</a>
+    </div>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+     I am a first-year B.Tech CSE (AI) student passionate about coding, technology 
+     and intelligent systems.
+I aim to build strong skills in programming, data science, and machine 
+learning while working on impactful, innovative AI projects.
+    </p>
+</section>
+
+<section id="education">
+    <h2>Education</h2>
+    <p><strong>Bachelor of Technology (B.Tech – CSE AI)</strong></p>
+    <p>Rungta International Skills University</p>
+    <p>2025 – 2029</p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <ul style="list-style: disc; padding-left: 20px;">
+        <li>Beginner in Coding</li>
+        <li>C Programming</li>
+        <li>Web Development</li>
+        <li>Problem Solving</li>
+        <li>Time Management</li>
+        <li>Presentation & Communication Skills</li>
+        <li>Team Collaboration</li>
+    </ul>
+</section>
+
+
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>📧 Email: Shivansh.kumar.roy@rungta.org</p>
+    <p>📍 Location: India</p>
+</section>
+
+
+
+<script>
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            sec.classList.add("show");
+        }
+    });
+});
+
+const bars = document.querySelectorAll(".progress div");
+
+bars.forEach(bar => {
+    bar.style.width = bar.getAttribute("data-width");
+});
+</script>
+
+</body>
+</html>
